@@ -20,7 +20,12 @@ function genCheckMacValue(params) {
 }
 app.post('/api/create-order', (req, res) => {
   const orderId = `TEST${Date.now()}`;
-  const tradeDate = new Date().toLocaleString('zh-TW', { hour12: false });
+ function formatTradeDate(d) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const tw = new Date(d.getTime() + 8 * 60 * 60 * 1000);
+  return `${tw.getUTCFullYear()}/${pad(tw.getUTCMonth() + 1)}/${pad(tw.getUTCDate())} ${pad(tw.getUTCHours())}:${pad(tw.getUTCMinutes())}:${pad(tw.getUTCSeconds())}`;
+}
+const tradeDate = formatTradeDate(new Date());
   const params = {
     MerchantID: MERCHANT_ID,
     MerchantTradeNo: orderId,
