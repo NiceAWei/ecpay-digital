@@ -49,4 +49,7 @@ app.post('/api/ecpay-return', (req, res) => {
   console.log('綠界回傳:', req.body);
   res.send('1|OK');
 });
+app.post('/success.html', (req, res) => {
+  res.sendFile(__dirname + '/public/success.html');
+});
 app.listen(PORT, () => console.log(`跑起來了：http://localhost:${PORT}`));
